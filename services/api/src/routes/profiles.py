@@ -144,6 +144,7 @@ async def remove_identity(
 
 @router.get("/preferences")
 async def get_preferences_endpoint(
+    auth: UnifiedAuthInfo = Depends(unified_auth),
 ):
     prefs = get_preferences(auth.subject_id)
     if not prefs:
@@ -153,6 +154,7 @@ async def get_preferences_endpoint(
 @router.patch("/preferences")
 async def update_preferences_endpoint(
     body: UpdatePreferencesRequest,
+    auth: UnifiedAuthInfo = Depends(unified_auth),
 ):
     ok = update_preferences(
         auth.subject_id, body.default_view, body.theme,
