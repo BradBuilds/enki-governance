@@ -10,6 +10,17 @@
 Repository: https://github.com/BradBuilds/enki-governance
 Raw file base: https://raw.githubusercontent.com/BradBuilds/enki-governance/main/
 
+## Read this first: where this repository sits (updated 2026-12-19)
+
+This repository is Enki's earlier engine and its word-coordinate layer (base-60 addresses, packs, and the builders for
+the public-domain dictionaries). Enki has since changed how it reads documents: the model now only points at line
+numbers, and code copies and checks every word; it no longer writes statements or relationships. That reading pipeline
+is not in this repository yet, so do not read this code as the way Enki reads documents today.
+
+- How Enki works today: https://enkisystems.com/how-it-works (plain text: https://enkisystems.com/how-it-works.md)
+- What changed and when: https://enkisystems.com/project-log (plain text: https://enkisystems.com/project-log.md)
+- The site's own map for AI agents: https://enkisystems.com/llms.txt
+
 This is the real, running code — not a sample or a paraphrase. Every path below resolves to a
 file you can fetch and read. Append a repository path to the raw base to get its contents, e.g.
 `https://raw.githubusercontent.com/BradBuilds/enki-governance/main/core/gdu/entity_resolution.py`
@@ -85,8 +96,13 @@ Governance tooling (runnable):
 ## Run it
 
 - Quickstart: `git clone https://github.com/BradBuilds/enki-governance && cd enki-governance && cp .env.example .env && docker compose up -d && ./scripts/first-run.sh`
-- No word-sense layer ships: Open English WordNet is CC-BY-4.0 and this project's data
-  policy is public-domain only. Core collapse does not require it. See README.
+- Word-sense layer: public-domain and CC0 dictionaries, shipped as builders (data is generated
+  on each node, deterministic, same coordinates everywhere). Build both before checking sense
+  grounding, or the loader skips them and collapse runs without meanings:
+  `python3 scripts/build_webster_library.py 673.txt libraries/webster/definitions/webster.senses.json`
+  (Webster 1913, Project Gutenberg #673) and
+  `python3 scripts/build_lexemes_library.py latest-lexemes.json.bz2 libraries/wikidata_lexemes/definitions/wikidata-lexemes.senses.json`
+  (Wikidata Lexemes, CC0). WordNet (CC-BY-4.0) stays out by policy. See README "The sense layer".
 - Optional: sign your pack set — `python scripts/governance/setup_governance.py`
 - LLM extraction runs locally via Ollama. Default model: `gemma4:e2b` (Google Gemma 4, ~5B,
   pulled automatically, no account). Runs on CPU (entities) or GPU (full typed relationships).

@@ -5,6 +5,12 @@
 
 # Enki Governance
 
+> **Where this repository sits (updated 2026-12-19).** This is Enki's earlier engine and its word-coordinate layer. Enki
+> has since changed how it reads documents: the model now only points at line numbers, and code copies and checks every
+> word. That reading pipeline is not in this repository yet. For how Enki works today see
+> [enkisystems.com/how-it-works](https://enkisystems.com/how-it-works); for what changed and when, the
+> [project log](https://enkisystems.com/project-log).
+
 **Fully offline LLM collapse: turn a pile of documents into a governed, sourced fact graph — on your own hardware, with every claim backed by a receipt, and the system abstaining when it isn't sure.**
 
 Enki Governance is a deterministic, **fully offline** intelligence-collapse engine. You feed
@@ -206,26 +212,44 @@ a relationship **Graph**, **Library** browser, **Chat** over your corpus, **Conn
 **Settings** (data-source keys, satellite, privacy). Everything the collapse engine produces is
 navigable here, every claim carrying its receipt. Default: `http://localhost:5173`.
 
-## On the sense layer, and why it is not here
+## The sense layer: public-domain dictionaries
 
-The engine has a word-sense layer — it can ground a term to a dictionary sense instead of
-guessing from context. The **converters for Open English WordNet are deliberately not
-published**, and the reasoning is worth stating rather than hiding.
+The engine has a word-sense layer: it grounds a word to a dictionary meaning instead of guessing from context. Every word
+gets one coordinate (`11.0.<sha16(folded word)>`) and every meaning gets its own (`12.<pos>.<sha16(library:sense_id)>`), so
+"apple" the fruit and "Apple" the company share a word coordinate but not a meaning coordinate.
 
-OEWN is CC-BY-4.0. The data policy for this project is public-domain only, and that is a
-policy about **use**, not merely redistribution — validating against a resource is using it.
-Shipping the converters would invite downstream nodes to build a CC-BY substrate and then
-federate it onward, where the attribution obligation travels with every derivative and
-eventually someone gets it wrong. Quietly attaching that obligation to other people's
-corpora is not a trade we are willing to make on their behalf.
+The data policy for this project is public-domain (or CC0) only, and that is a policy about **use**, not merely
+redistribution: validating against a resource is using it. So the sense layer is built from two sources with no conditions:
 
-So core collapse runs without a sense layer, and it works: entity resolution, typed
-relationships, receipts and governance do not depend on it. The domain glossaries (legal,
-finance, intel, military, cyber, biomed) do ship in the packs.
+| Pack | Source | Licence | Senses |
+|---|---|---|---|
+| `libraries/webster` | Webster's Revised Unabridged Dictionary (1913), Project Gutenberg #673 | public domain (MICRA markup stripped, as its header invites) | 150,279 |
+| `libraries/wikidata_lexemes` | Wikidata Lexemes, English | CC0 | 140,300 (dump of 2026-12-09) |
 
-If you want sense-grounding on your own node, point the lexicon loader at a
-public-domain source, or accept the CC-BY obligation knowingly for a corpus you control.
-What we will not do is ship a path that makes that decision for you silently.
+The packs ship as **builders, not data**: the source files are large and the definitions are generated from them, so each
+node builds its own and every sense keeps its source.
+
+```bash
+curl -LO https://www.gutenberg.org/files/673/673.zip && unzip 673.zip
+python3 scripts/build_webster_library.py 673.txt libraries/webster/definitions/webster.senses.json
+
+curl -LO https://dumps.wikimedia.org/wikidatawiki/entities/latest-lexemes.json.bz2
+python3 scripts/build_lexemes_library.py latest-lexemes.json.bz2 libraries/wikidata_lexemes/definitions/wikidata-lexemes.senses.json
+```
+
+The build is deterministic. Two nodes that build from the same source file land every meaning at the same coordinate, which
+is what lets them federate. We checked this against an independent build: the Webster file came out byte for byte the same,
+and every one of the 290,579 coordinates matched. Until the files are built, the loader skips these packs and core collapse
+runs without a sense layer, as before.
+
+Known limits: the Gutenberg etext is a transcription with errors, and it pastes a stray copy of the "Adversary" entry in front
+of most entries from Adversative to AEolian; the builder reads each entry from its own headword so that text is not credited
+to the wrong word. 1913 English has no modern vocabulary, and Wikidata Lexemes fills part of that gap; many lexemes have
+written forms but no English gloss yet.
+
+Open English WordNet (CC-BY-4.0) stays out. Its converters are deliberately not published: shipping them would invite nodes
+to build a CC-BY substrate and federate it onward, where the attribution obligation travels with every derivative. If you
+want WordNet on your own node, accept that obligation knowingly, for a corpus you control.
 
 ## Requirements
 

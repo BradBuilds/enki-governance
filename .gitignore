@@ -22,6 +22,8 @@ data/
 # Big derived lexicon data (import step, not committed)
 libraries/*/sources/
 wordnet.senses.json
+webster.senses.json
+wikidata-lexemes.senses.json
 sense_frequency.json
 
 # Build artifacts / deps
