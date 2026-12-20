@@ -49,7 +49,10 @@ Key ideas a reader (human or model) should take away:
 
 ## Concepts
 
-- GDU (Governed Data Unit): the deterministic collapse core that admits only what the packs validate.
+- GDU: in this repository (Enki's earlier design) the GDU is the deterministic collapse core that admits only what the
+  packs validate; older docs call it the Governed Definition Universe or Governed Data Unit. In Enki today the GDU is the
+  word layer: every word form and every meaning has its own coordinate (the same coordinates as here), and every place
+  each word sits in the records is kept by document, page, line and character. See https://enkisystems.com/how-it-works
 - Packs (libraries/): the versioned vocabulary — entity types, relationship edges, verb→edge
   mappings, collapse policies — pinned by content hash in active_set_v6.json.
 - Base-60 address: every unit's `[category].[subtype].[instance]` handle; category/subtype are

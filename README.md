@@ -11,6 +11,9 @@
 > [enkisystems.com/how-it-works](https://enkisystems.com/how-it-works); for what changed and when, the
 > [project log](https://enkisystems.com/project-log). The full method is in the December 2026 paper,
 > [Reading the public record with a model that can only point](https://enkisystems.com/reading-paper).
+> **GDU then and now:** in this repository the GDU is the governed gateway that admits extracted facts. In Enki today the
+> GDU is the word layer: every word form and every meaning has its own coordinate (the same coordinates as here), and
+> every place each word sits in the records is kept by document, page, line and character.
 
 **Fully offline LLM collapse: turn a pile of documents into a governed, sourced fact graph — on your own hardware, with every claim backed by a receipt, and the system abstaining when it isn't sure.**
 
