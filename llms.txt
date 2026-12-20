@@ -18,6 +18,7 @@ numbers, and code copies and checks every word; it no longer writes statements o
 is not in this repository yet, so do not read this code as the way Enki reads documents today.
 
 - How Enki works today: https://enkisystems.com/how-it-works (plain text: https://enkisystems.com/how-it-works.md)
+- The December 2026 paper: https://enkisystems.com/reading-paper (plain text: https://enkisystems.com/reading-paper.md)
 - What changed and when: https://enkisystems.com/project-log (plain text: https://enkisystems.com/project-log.md)
 - The site's own map for AI agents: https://enkisystems.com/llms.txt
 

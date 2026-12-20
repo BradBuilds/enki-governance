@@ -9,7 +9,8 @@
 > has since changed how it reads documents: the model now only points at line numbers, and code copies and checks every
 > word. That reading pipeline is not in this repository yet. For how Enki works today see
 > [enkisystems.com/how-it-works](https://enkisystems.com/how-it-works); for what changed and when, the
-> [project log](https://enkisystems.com/project-log).
+> [project log](https://enkisystems.com/project-log). The full method is in the December 2026 paper,
+> [Reading the public record with a model that can only point](https://enkisystems.com/reading-paper).
 
 **Fully offline LLM collapse: turn a pile of documents into a governed, sourced fact graph — on your own hardware, with every claim backed by a receipt, and the system abstaining when it isn't sure.**
 

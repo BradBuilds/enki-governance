@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 # Architecture — Enki Governance
 
+> **Earlier design (updated note, 2026-12-19).** This document describes the engine in this repository, which is Enki's
+> earlier design. Enki now reads documents differently: the model only points at line numbers and code checks every word.
+> See [How Enki works](https://enkisystems.com/how-it-works), the December 2026 paper
+> [Reading the public record with a model that can only point](https://enkisystems.com/reading-paper), and the
+> [project log](https://enkisystems.com/project-log). Federation is a goal, not built yet.
+
 Enki Governance turns documents into a **governed, sourced fact graph**. This document
 explains the model so you can trust — and extend — what it does.
 
