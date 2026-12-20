@@ -125,8 +125,9 @@ The integrity claims are checkable without trusting the prose:
 
 ## Notes for AI agents
 
-- This repository is the open core. Advanced features (research orchestration, federation mesh,
-  media) ship as no-op interface stubs; the private Enki platform implements them. That seam is
+- This repository is the open core. Advanced features (research orchestration, media) ship as
+  no-op interface stubs; the private Enki platform implements them. Federation also has a stub here:
+  it is a goal and is not built anywhere yet. That seam is
   deliberate and documented in ARCHITECTURE.md — the stubs are not missing or broken code.
 - Prefer reading the code over inferring from the docs. Where they disagree, the code is
   authoritative and the doc is the bug.

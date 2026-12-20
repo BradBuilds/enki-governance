@@ -239,7 +239,7 @@ python3 scripts/build_lexemes_library.py latest-lexemes.json.bz2 libraries/wikid
 ```
 
 The build is deterministic. Two nodes that build from the same source file land every meaning at the same coordinate, which
-is what lets them federate. We checked this against an independent build: the Webster file came out byte for byte the same,
+is what federation would need (federation is a goal, not built yet). We checked this against an independent build: the Webster file came out byte for byte the same,
 and every one of the 290,579 coordinates matched. Until the files are built, the loader skips these packs and core collapse
 runs without a sense layer, as before.
 
